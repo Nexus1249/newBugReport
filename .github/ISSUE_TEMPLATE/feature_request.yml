@@ -1,5 +1,5 @@
 name: Feature Request
-description: Suggest a new feature or idea
+description: Suggest a new feature or improvement
 title: "Feature: "
 labels: []
 body:
@@ -10,11 +10,13 @@ body:
       description: What is your name?
       placeholder: ex. Sertha Taweewattana
     validations:
-      required: false
+      required: true
+
   - type: markdown
     attributes:
       value: |
         Thanks for taking the time to fill out this bug report!
+
   - type: dropdown
     id: request-type
     attributes:
@@ -22,20 +24,24 @@ body:
       description: Select the type of your request
       options:
         - New Feature
-        - Enhancement
-    default: 0
+        - Improvement
+        - Bug Report
+      default: 0
     validations:
-      required: false
+      required: true
+
   - type: dropdown
     id: os
     attributes:
       label: What is the OS which you want to suggest?
+      multiple: true
       options:
         - Windows
         - macOS
         - Linux
-    validations:
-      required: false
+        - iOS
+        - Android
+
   - type: textarea
     id: details
     attributes:
